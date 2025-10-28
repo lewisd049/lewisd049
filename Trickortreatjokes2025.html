@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halloween Jokes</title>
+<style>
+  body {
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .card {
+    background-color: transparent;
+    width: 300px;
+    height: 200px;
+    perspective: 1000px;
+    margin-bottom: 20px;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+  }
+
+  .card:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: linear-gradient(135deg, #ff7518, #ff4500);
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    text-align: center;
+    font-size: 1.1em;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(135deg, #1a1a1a, #333);
+    color: #ffae42;
+  }
+
+  button {
+    background-color: #ff7518;
+    border: none;
+    color: white;
+    padding: 12px 20px;
+    font-size: 1em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #ffae42;
+    transform: scale(1.05);
+  }
+
+  h1 {
+    text-shadow: 0 0 10px #ff7518;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+  <h1>🎃 Trick or Treat Joke!</h1>
+  <div class="card" onclick="flipCard()">
+    <div class="card-inner" id="jokeCard">
+      <div class="card-front" id="question">Loading joke...</div>
+      <div class="card-back" id="answer"></div>
+    </div>
+  </div>
+  <button onclick="showJoke()">Show Another Joke 👻</button>
+
+<script>
+  const jokes = [
+    ["What do you call a bear at Halloween that’s hurt itself?", "A Boo-Boo Bear"],
+    ["What’s a ghost’s favourite dessert?", "I-Scream"],
+    ["Why don’t mummies take off?", "Because they were too scared to unwind!"],
+    ["Why don’t skeletons fight each other?", "They don’t have the guts"],
+    ["What do you call it if you cross a vampire and a snowman?", "Frostbite"],
+    ["Why did the zombie go to school?", "Because it wanted to have good dead-ucation"],
+    ["What room does a ghost not need?", "A living room"],
+    ["What’s a witch’s favourite subject in school?", "Spelling"],
+    ["Why are graveyards so noisy?", "Because of all of the coffin’"],
+    ["How do monsters tell their future?", "They check their horror-scope"],
+    ["Why did the skeleton cross the road?", "To get to the body shop"],
+    ["What house gives out more than one sweet at Halloween?", "Number 6-7"],
+    ["What bar of chocolate does number 6-7 give out?", "Sixty-Swayvwn"],
+    ["What is the trick-or-treat bag weight limit?", "10GB of sweet storage."],
+    ["What’s a ghost’s favourite app?", "Boo-gle Maps"],
+    ["What do you call an AI pumpkin?", "A smarticle"],
+    ["What do you call a skeleton that won’t work?", "A Lazy Bones"],
+    ["Why did the vampire eat a bit of his computer?", "He wanted a byte"],
+    ["Why did the skeleton stay out all night trick-or-treating?", "He didn’t have the guts to go home"],
+    ["What type of music do mummies like?", "Wrap music"],
+    ["Why don’t ghosts like rain?", "It dampens their spirits"],
+    ["What’s a pumpkin’s favourite sport?", "Squash"],
+    ["Why did the scarecrow win an award?", "He was outstanding in his field"],
+    ["What do you call a ghost that loves WiFi?", "A hot-spook"],
+    ["What’s a ghost’s least favourite room?", "The living room"],
+    ["Why did the witch open a bakery?", "She kneaded the dough"],
+    ["Why do ghosts hate elevators?", "They lift their spirits too much"],
+    ["What did the vampire say to the mirror?", "I can’t see you but I know I look fang-tastic!"],
+    ["What’s a ghost’s favourite social media?", "Boo-tok"],
+    ["Why did the ghost start coding?", "He wanted to make his own boo-lean knowledge"],
+    ["What’s a vampire’s favourite type of dog?", "A bloodhound"],
+    ["What do skeletons use to text?", "Their iBones"],
+    ["What do witches order at tech stores?", "iSpells"],
+    ["Why did the pumpkin start a podcast?", "To carve out his audience"],
+    ["What do you call a polite zombie?", "A manner eater"],
+    ["What’s a ghost’s favourite exercise?", "Dead-lifts"],
+    ["Why was the computer cold on Halloween?", "It left its windows open"],
+    ["Why do skeletons hate parties?", "Because they have no body to dance with"],
+    ["What’s a witch’s favourite computer command?", "Ctrl + Spell!"]
+  ];
+
+  function showJoke() {
+    const random = jokes[Math.floor(Math.random() * jokes.length)];
+    document.getElementById("question").textContent = random[0];
+    document.getElementById("answer").textContent = random[1];
+  }
+
+  function flipCard() {
+    const card = document.getElementById("jokeCard");
+    card.classList.toggle("flipped");
+  }
+
+  // Show first random joke
+  showJoke();
+</script>
+</body>
+</html>
