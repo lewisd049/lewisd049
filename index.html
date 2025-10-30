@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Halloween Jokes</title>
 <style>
+  /* 🎃 Base Page Styling */
   body {
     background-color: #0d0d0d;
     color: #fff;
@@ -12,46 +13,64 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 100vh;
+    justify-content: flex-start;
+    min-height: 100vh;
     margin: 0;
+    padding: 30px 15px;
+    text-align: center;
   }
 
+  h1 {
+    text-shadow: 0 0 10px #ff7518;
+    margin-bottom: 30px;
+    font-size: 1.8em;
+    line-height: 1.3;
+  }
+
+  /* 👻 Flip Card Container */
   .card {
     background-color: transparent;
-    width: 300px;
-    height: 200px;
+    width: 90%;
+    max-width: 340px;
+    height: 240px;
     perspective: 1000px;
-    margin-bottom: 20px;
+    margin: 20px 0;
   }
 
   .card-inner {
     position: relative;
     width: 100%;
     height: 100%;
-    transition: transform 0.8s;
+    transition: transform 0.8s ease;
     transform-style: preserve-3d;
     cursor: pointer;
   }
 
-  .card:hover .card-inner {
+  .card:hover .card-inner,
+  .card.flipped .card-inner {
     transform: rotateY(180deg);
   }
 
-  .card-front, .card-back {
+  .card-front,
+  .card-back {
     position: absolute;
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-    background: linear-gradient(135deg, #ff7518, #ff4500);
     border-radius: 15px;
-    box-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+    box-shadow: 0 4px 20px rgba(255, 102, 0, 0.4);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 15px;
-    text-align: center;
+    padding: 25px;
+    box-sizing: border-box;
     font-size: 1.1em;
+    word-wrap: break-word;
+  }
+
+  .card-front {
+    background: linear-gradient(135deg, #ff7518, #ff4500);
+    color: #fff;
   }
 
   .card-back {
@@ -60,15 +79,18 @@
     color: #ffae42;
   }
 
+  /* 🍬 Button Styling */
   button {
     background-color: #ff7518;
     border: none;
     color: white;
-    padding: 12px 20px;
+    padding: 14px 25px;
     font-size: 1em;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     transition: 0.3s;
+    margin-top: 15px;
+    box-shadow: 0 0 12px rgba(255, 117, 24, 0.6);
   }
 
   button:hover {
@@ -76,20 +98,38 @@
     transform: scale(1.05);
   }
 
-  h1 {
-    text-shadow: 0 0 10px #ff7518;
-    margin-bottom: 20px;
+  /* 🧛 Responsive Fixes */
+  @media (max-width: 480px) {
+    .card {
+      height: 220px;
+    }
+
+    .card-front,
+    .card-back {
+      font-size: 1em;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 1.5em;
+    }
+
+    button {
+      width: 90%;
+    }
   }
 </style>
 </head>
 <body>
   <h1>🎃 Trick or Treat Joke!</h1>
-  <div class="card" onclick="flipCard()">
-    <div class="card-inner" id="jokeCard">
+
+  <div class="card" onclick="flipCard(this)">
+    <div class="card-inner">
       <div class="card-front" id="question">Loading joke...</div>
       <div class="card-back" id="answer"></div>
     </div>
   </div>
+
   <button onclick="showJoke()">Show Another Joke 👻</button>
 
 <script>
@@ -139,14 +179,13 @@
     const random = jokes[Math.floor(Math.random() * jokes.length)];
     document.getElementById("question").textContent = random[0];
     document.getElementById("answer").textContent = random[1];
+    document.querySelector(".card").classList.remove("flipped");
   }
 
-  function flipCard() {
-    const card = document.getElementById("jokeCard");
+  function flipCard(card) {
     card.classList.toggle("flipped");
   }
 
-  // Show first random joke
   showJoke();
 </script>
 </body>
